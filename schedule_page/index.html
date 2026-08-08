@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAssist | Schedule Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+          .modal-overlay {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        } */
+         /* Hidden by default */
+            .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+            }
+
+            /* Modal Content Box */
+            /* .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            width: 50%;
+            border-radius: 5px;
+            } */
+
+            /* Close Button styling */
+            .close-hidden {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            }
+
+
+        /* ============ MODAL FORM ============ */
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            margin: 2% auto;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2edf2;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            color: #1a3c4f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .modal-header h2 i {
+            color: #2c7da0;
+        }
+
+        .closeBtn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7a8e9e;
+            transition: 0.2s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+            color: #1a2c3e;
+        }
+
+        /* ============ FORM STYLES ============ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a3c4f;
+            margin-bottom: 6px;
+        }
+
+        .form-group label .required {
+            color: #dc2626;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2edf2;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafcfe;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 4px rgba(44, 125, 160, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Time picker styling */
+        input[type="time"] {
+            color-scheme: light;
+            cursor: pointer;
+        }
+
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            padding: 4px;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+
+        /* Date picker styling */
+        input[type="date"] {
+            color-scheme: light;
+            cursor: pointer;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            padding: 4px;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+
+        /* ============ FORM ACTIONS ============ */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 2px solid #e2edf2;
+        }
+
+        .btn-cancel {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-cancel:hover {
+            background: #4b5563;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #2c7da0, #1f5e7a);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(44, 125, 160, 0.4);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 24px;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-header h2 {
+                font-size: 20px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-cancel,
+            .btn-submit {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        /***modal css end***/
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="page-header">
+        <div>
+            <h1><i class="fas fa-calendar-alt"></i> Schedule Management</h1>
+            <p>Create, manage, and track medicine delivery schedules for patients</p>
+        </div>
+        <div class="header-actions">
+            <button id="yourOpenButtonId" class="btn-primary">
+                <i class="fas fa-plus"></i> New Schedule
+            </button>
+            <button class="btn-primary btn-success" onclick="exportSchedules()">
+                <i class="fas fa-file-export"></i> Export
+            </button>
+            <button class="btn-primary" onclick="window.location.href='../SDP - 1/index.html'" style="background: #6b7280;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="main-content">
+
+        <!-- Statistics -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Schedules</span>
+                    <i class="fas fa-list" style="color:#2c7da0;"></i>
+                </div>
+                <div class="stat-value" id="totalSchedules">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Today's Schedules</span>
+                    <i class="fas fa-calendar-day" style="color:#059669;"></i>
+                </div>
+                <div class="stat-value" id="todaySchedules">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Pending</span>
+                    <i class="fas fa-clock" style="color:#d97706;"></i>
+                </div>
+                <div class="stat-value" id="pendingSchedules">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Completed</span>
+                    <i class="fas fa-check-circle" style="color:#2563eb;"></i>
+                </div>
+                <div class="stat-value" id="completedSchedules">0</div>
+            </div>
+        </div>
+
+        <!-- Schedule List -->
+        <div class="section-card">
+            <div class="flex-between">
+                <div class="section-title">
+                    <i class="fas fa-table"></i> All Schedules
+                </div>
+                <div class="filters">
+                    <input type="text" class="search-input" placeholder="Search patient or medicine..." id="searchInput" oninput="filterSchedules()">
+                    <select class="filter-select" id="statusFilter" onchange="filterSchedules()">
+                        <option value="all">All Status</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Missed">Missed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <select class="filter-select" id="dateFilter" onchange="filterSchedules()">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Patient</th>
+                            <th>Room</th>
+                            <th>Medicine</th>
+                            <th>Dosage</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                        <!-- Schedules will be rendered here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Add Section -->
+        <div class="section-card" style="background: #f8fbfe; border: 2px dashed #c1d5e0;">
+            <div class="section-title">
+                <i class="fas fa-bolt" style="color:#d97706;"></i> Quick Actions
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button id="yourOpenButtonId" class="btn-primary" style="background: #d97706;">
+                    <i class="fas fa-plus"></i> Add New Schedule
+                </button>
+                <button class="btn-primary btn-success" onclick="markAllCompleted()">
+                    <i class="fas fa-check-double"></i> Mark All as Completed
+                </button>
+                <button class="btn-danger" onclick="clearAllSchedules()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============ MODAL FORM START============ -->
+    <!-- Modal Form – Only Patient Name, Medicine Name, Time, and Notes -->
+<div id="myModal" class="modal-overlay">
+    <div class="modal-content">
+        <!-- Header -->
+        <div class="modal-header">
+            <h2><i class="fas fa-clock"></i> New Medicine Schedule</h2>
+            <button class="closeBtn" id="closeModalBtn">&times;</button>
+        </div>
+
+        <!-- Form -->
+        <form id="scheduleForm">
+            <!-- Patient Name -->
+            <div class="form-group">
+                <label for="patientName">Patient Name <span class="required">*</span></label>
+                <input type="text" id="patientName" placeholder="Enter patient full name" required>
+            </div>
+
+            <!-- Medicine Name -->
+            <div class="form-group">
+                <label for="medicineName">Medicine Name <span class="required">*</span></label>
+                <input type="text" id="medicineName" placeholder="Enter medicine name" required>
+            </div>
+
+            <!-- Time -->
+            <div class="form-group">
+                <label for="scheduleTime">Time <span class="required">*</span></label>
+                <input type="time" id="scheduleTime" required>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+                <label for="notes">Notes (Optional)</label>
+                <textarea id="notes" placeholder="Add any special instructions or notes..."></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> Save Schedule
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!---modal end---->
+
+
+    <!-- ============ TOAST NOTIFICATION ============ -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Schedule saved successfully!</span>
+    </div>
+
+<script>
+    const ESP32_IP = "192.168.110.230"; // ← Change to your ESP32's IP
+// 1. Select the DOM elements
+const modal = document.getElementById("myModal");
+const closeBtn = document.querySelector(".closeBtn");
+const cancelBtn = document.querySelector(".btn-cancel");
+const form = modal.querySelector("form");
+
+// Note: Replace '#yourOpenButtonId' with the actual ID or class of your trigger button
+const openBtn = document.getElementById("yourOpenButtonId"); 
+
+// 2. Function to open the modal
+openBtn.addEventListener("click", () => {
+    modal.style.display = "block";
+});
+
+// 3. Functions to close the modal
+const closeModal = () => {
+    modal.style.display = "none";
+    form.reset(); // Optional: Clears the form fields when closing
+};
+
+closeBtn.addEventListener("click", closeModal);
+cancelBtn.addEventListener("click", closeModal);
+
+// 4. Close the modal if clicking the dark overlay outside the content box
+window.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+
+// 5. Handle form submission
+form.addEventListener("submit", (event) => {
+    event.preventDefault(); // Prevents the page from reloading
+    
+    // Grab form data
+    const formData = {
+        patientName: document.getElementById("patientName").value,
+        roomNumber: document.getElementById("roomNumber").value,
+        medicineName: document.getElementById("medicineName").value,
+        dosage: document.getElementById("dosage").value,
+        time: document.getElementById("scheduleTime").value,
+        date: document.getElementById("scheduleDate").value,
+        status: document.getElementById("scheduleStatus").value,
+        notes: document.getElementById("notes").value
+    };
+
+    console.log("Saving schedule data:", formData);
+    
+    // Add your API save logic here...
+    
+    closeModal(); // Close modal after successful submission
+});
+
+
+</script>
+    </body>
+    </html>
